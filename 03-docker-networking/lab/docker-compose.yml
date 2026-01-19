@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Network A: Frontend and API can talk
+  frontend:
+    image: nginx:alpine
+    networks:
+      - network-a
+    ports:
+      - "80:80"
+
+  api:
+    image: curlimages/curl
+    command: tail -f /dev/null # Keep alive
+    networks:
+      - network-a
+      - network-b
+
+  # Network B: API and DB can talk. Frontend CANNOT talk to DB directly.
+  database:
+    image: postgres:alpine
+    environment:
+      POSTGRES_PASSWORD: networktest
+    networks:
+      - network-b
+
+networks:
+  network-a:
+    driver: bridge
+  network-b:
+    driver: bridge
