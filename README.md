@@ -53,4 +53,4 @@ Start here. The things you think you know, but probably don't.
 - Moving terabytes of gradients with GPU-Direct.
 
 ---
-*Created by [Your Name]*
+*Created by Ramchandra Chintala*
